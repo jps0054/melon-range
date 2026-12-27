@@ -1,5 +1,5 @@
 // Watermelons: whole, and pre-cut into pieces that share the same surface
-import * as T from 'three';import {H} from './world.js';
+import * as T from 'three';import {surf as H,wet} from './scene.js';import {H as G0} from './world.js';
 export const R=new T.Vector3(.195,.235,.195);
 export function melonMat(rind){const m=new T.MeshPhysicalMaterial({roughness:.4,clearcoat:.35,clearcoatRoughness:.35});
   m.onBeforeCompile=s=>{s.uniforms.tR={value:rind};
@@ -46,19 +46,20 @@ export class Bursts{constructor(scene,mat){this.scene=scene;this.cells=fracture(
    const sg=new T.CircleGeometry(1,14);sg.rotateX(-Math.PI/2);this.stain=new T.InstancedMesh(sg,new T.MeshStandardMaterial({color:'#5e0a0e',roughness:.25,transparent:true,opacity:.7,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),160);this.stain.frustumCulled=false;this.sti=0;scene.add(this.stain);
    this.o=new T.Object3D();this.o.scale.setScalar(0);this.o.updateMatrix();for(const[m,n]of[[this.drop,D],[this.seed,90],[this.stain,160]])for(let i=0;i<n;i++)m.setMatrixAt(i,this.o.matrix)}
   puff(p,col,n,sp,l,g,o){for(let i=0;i<n;i++){const u=this.puffs[this.pi++%46];u.m.position.copy(p).add(V().set(rn(.08),rn(.08),rn(.08)));u.v.set(rn(sp),Math.random()*sp,rn(sp));u.t=0;u.l=l*(.6+Math.random()*.7);u.g=g*(.6+Math.random()*.8);u.o=o;u.m.material.color.set(col);u.m.material.rotation=rn(3);u.m.visible=true}}
-  burst(obj,pt,dir,pw=1){const ps=this.pool[this.i++%5],q=obj.getWorldQuaternion(new T.Quaternion()),c0=obj.getWorldPosition(V());
-   for(const p of ps){const o=p.c.mid.clone().multiply(R).applyQuaternion(q);p.m.position.copy(c0).add(o);p.m.quaternion.copy(q);p.m.visible=true;p.rest=false;const away=p.m.position.clone().sub(pt),dd=away.length();const out=o.clone().normalize();
+  burst(obj,pt,dir,pw=1){const ps=this.pool[this.i++%5],kk=obj.scale.x/R.x,q=obj.getWorldQuaternion(new T.Quaternion()),c0=obj.getWorldPosition(V());
+   for(const p of ps){p.m.scale.copy(R).multiplyScalar(kk);const o=p.c.mid.clone().multiply(R).multiplyScalar(kk).applyQuaternion(q);p.m.position.copy(c0).add(o);p.m.quaternion.copy(q);p.m.visible=true;p.rest=false;const away=p.m.position.clone().sub(pt),dd=away.length();const out=o.clone().normalize();
     const f=1.6+3.4*Math.random();p.v.copy(out).multiplyScalar(f).addScaledVector(away.normalize(),1.6/(dd*3+.35)).addScaledVector(dir,1.5+3.2*Math.random()*Math.max(0,.35+out.dot(dir)));p.v.y+=1.2+Math.random()*1.4;p.v.multiplyScalar(pw);p.w.set(rn(14),rn(14),rn(14))}
    for(let i=0;i<170;i++){const d=this.d[this.di++%this.D],u=V().set(rn(),rn(),rn()).normalize();d.p.copy(c0).addScaledVector(u,.12*Math.random());d.v.copy(u).multiplyScalar(2+7*Math.random()**2).addScaledVector(dir,Math.random()*Math.random()*11-1.5);d.v.y+=1.4;d.v.multiplyScalar(pw);d.s=.0025+.011*Math.random()**3}
    for(let i=0;i<30;i++){const d=this.s[this.si++%90],u=V().set(rn(),rn(),rn()).normalize();d.p.copy(c0).addScaledVector(u,.1);d.v.copy(u).multiplyScalar(1.5+4*Math.random()).addScaledVector(dir,3*Math.random());d.v.y+=1.5;d.s=1}
    this.puff(c0,'#d98a80',10,1.8,.6,1.4,.3);this.puff(c0,'#f0c5b8',4,.7,1.1,1.8,.2)}
+  splash(p){this.puff(p,'#f2f8f8',12,1.6,.9,1.5,.8)}
   dust(p){this.puff(p,'#8a7450',9,1.1,1.1,1.6,.75)}
   clear(){for(const a of this.pool)for(const p of a){p.m.visible=false;p.rest=true}for(const d of this.d)d.s=0;for(const d of this.s)d.s=0;this.o.scale.setScalar(0);this.o.position.set(0,0,0);this.o.updateMatrix();for(let i=0;i<160;i++)this.stain.setMatrixAt(i,this.o.matrix);this.stain.instanceMatrix.needsUpdate=true}
   step(dt){const q=new T.Quaternion(),ax=V();
    for(const a of this.pool)for(const p of a){if(p.rest)continue;p.v.y-=9.81*dt;p.v.multiplyScalar(1-.25*dt);p.m.position.addScaledVector(p.v,dt);const w=p.w.length();if(w>.01){q.setFromAxisAngle(ax.copy(p.w).divideScalar(w),w*dt);p.m.quaternion.premultiply(q)}
      const g=H(p.m.position.x,p.m.position.z)+.055;if(p.m.position.y<g){p.m.position.y=g;if(p.v.y<0)p.v.y*=-.24;p.v.x*=.62;p.v.z*=.62;p.w.multiplyScalar(.5);if(p.v.lengthSq()<.06)p.rest=true}}
    const o=this.o;let st=false;
-   this.d.forEach((d,i)=>{if(d.s>0){d.v.y-=9.81*dt;d.v.multiplyScalar(1-.9*dt);d.p.addScaledVector(d.v,dt);const sp=d.v.length();if(d.p.y<H(d.p.x,d.p.z)+.01){if(d.s>.005){o.position.set(d.p.x,H(d.p.x,d.p.z)+.03,d.p.z);o.rotation.set(0,rn(3),0);o.scale.set(d.s*4,1,d.s*3);o.updateMatrix();this.stain.setMatrixAt(this.sti++%160,o.matrix);st=true}d.s=0}
+   this.d.forEach((d,i)=>{if(d.s>0){d.v.y-=9.81*dt;d.v.multiplyScalar(1-.9*dt);d.p.addScaledVector(d.v,dt);const sp=d.v.length();if(d.p.y<H(d.p.x,d.p.z)+.01){if(d.s>.005&&G0(d.p.x,d.p.z)>.05){o.position.set(d.p.x,H(d.p.x,d.p.z)+.03,d.p.z);o.rotation.set(0,rn(3),0);o.scale.set(d.s*4,1,d.s*3);o.updateMatrix();this.stain.setMatrixAt(this.sti++%160,o.matrix);st=true}d.s=0}
      o.position.copy(d.p);o.scale.set(d.s,d.s,d.s*(1+Math.min(sp*.35,3)));o.lookAt(ax.copy(d.p).add(d.v))}else{o.scale.setScalar(0);o.position.set(0,-9,0)}o.updateMatrix();this.drop.setMatrixAt(i,o.matrix)});
    this.s.forEach((d,i)=>{if(d.s&&d.p.y>H(d.p.x,d.p.z)+.01){d.v.y-=9.81*dt;d.p.addScaledVector(d.v,dt);d.r+=dt*9}o.position.copy(d.p);o.rotation.set(d.r,d.r*.7,i);o.scale.set(.0045*d.s,.0075*d.s,.003*d.s);o.updateMatrix();this.seed.setMatrixAt(i,o.matrix)});
    this.drop.instanceMatrix.needsUpdate=this.seed.instanceMatrix.needsUpdate=true;if(st)this.stain.instanceMatrix.needsUpdate=true;

@@ -70,7 +70,15 @@ button:disabled{opacity:.5;cursor:default}
 #rack p{margin:9px 0 0;font-size:16px;max-width:26em;min-height:2.7em}
 #bars{margin-top:8px;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;width:min(430px,100%);font-weight:400;font-size:15px;align-items:center}#bars i{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--cream) var(--v),#fff3 0)}
 #got{color:#ffd76a;font-weight:600}
-#rk3{position:absolute;left:calc(22px + var(--sl));top:calc(112px + var(--st));background:#0b110ecc;border:2px solid #fbf3e266;border-radius:12px;padding:0 16px;height:46px;font-size:16px}
+#rk3{position:absolute;left:calc(22px + var(--sl));top:calc(140px + var(--st));background:#0b110ecc;border:2px solid #fbf3e266;border-radius:12px;padding:0 16px;height:46px;font-size:16px}
+#pl{display:block;font-size:19px}#tl{max-width:46vw}#here{font-weight:600;font-size:21px}#clock{color:#ffd76a;font-size:34px}
+.stars{display:flex;gap:8px;margin-top:14px;align-items:center;min-height:30px}.stars i{width:30px;height:30px;background:#fff3;clip-path:polygon(50% 0,62% 36%,100% 36%,69% 58%,81% 95%,50% 72%,19% 95%,31% 58%,0 36%,38% 36%)}.stars i.on{background:#ffcf4a}
+#map{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3vw;align-items:center;background:#0c2b38}#map[hidden]{display:none}
+#ker{width:100%;height:100%;max-height:calc(100vh - 60px)}.land path{fill:#3f6b3a;stroke:#0c2b38;stroke-width:.7;vector-effect:non-scaling-stroke}.land path.on{fill:#6d9a45}.way{fill:none;stroke:#fbf3e255;stroke-width:1;vector-effect:non-scaling-stroke}
+#map circle{fill:#15303a;stroke:#fbf3e299;stroke-width:1;vector-effect:non-scaling-stroke}#map circle.done{fill:#ffcf4a;stroke:#5c4300}#map circle.now{fill:var(--red);stroke:#fff}#map .cur{fill:none;stroke:#fff;stroke-width:3}
+#minfo h1{font-size:clamp(32px,4.8vw,56px)}#minfo p{margin:4px 0}#zoomed{width:100%;border-radius:14px;background:#10394a;margin-top:14px;display:block}#zoomed text{font:600 1.75px "Saira Semi Condensed",sans-serif;fill:#fbf3e2;paint-order:stroke;stroke:#0c2b38;stroke-width:.45px}
+#mi{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;margin-top:14px;font-size:17px}#mi dt{font-weight:400;opacity:.85}
+@media(max-width:920px) and (orientation:portrait){#map{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}}
 #load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#1b2530;font-size:20px;transition:opacity .6s}
 #load div{width:260px;height:8px;border-radius:4px;background:#fff3;margin-top:14px;overflow:hidden}#load i{display:block;height:100%;width:3%;background:var(--red)}
 @media(max-width:700px){.panel{background:linear-gradient(0deg,#07110bee 20%,#07110b00 85%)}#fire{width:92px;height:92px;font-size:20px}#scope{width:84px;height:84px}#hold{bottom:calc(126px + var(--sb))}#zoom{bottom:calc(142px + var(--sb))}#info{bottom:auto;top:calc(104px + var(--st));gap:14px;padding:6px 12px;font-size:15px}}
@@ -82,9 +90,9 @@ button:disabled{opacity:.5;cursor:default}
 <canvas id="gl"></canvas><canvas id="ret"></canvas>
 <div id="aim"></div><div id="marks"></div><div id="arrow" hidden></div>
 <div id="play" hidden>
- <div class="hud" id="tl"><b id="stage">Level 1</b><span id="goal"></span><div id="pips"></div></div>
+ <div class="hud" id="tl"><b id="stage">Level 1</b><span id="pl"></span><span id="goal"></span><div id="pips"></div></div>
  <button id="rk3">Guns</button>
- <div class="hud" id="tr"><b id="score">0</b><span id="bestl"></span><div id="rounds"></div></div>
+ <div class="hud" id="tr"><b id="clock" hidden></b><b id="score">0</b><span id="bestl"></span><div id="rounds"></div></div>
  <div class="hud" id="info" hidden><span><small>Distance</small><em id="rng" style="font-style:normal">–</em></span><span><small>Wind</small><em id="wnd" style="font-style:normal">–</em></span><span id="hbox"><small>Aim, in marks</small><em id="hld" style="font-style:normal">–</em></span></div>
  <button class="btn" id="hold" hidden><span>Steady</span></button>
  <button class="btn" id="scope">Scope</button>
@@ -95,14 +103,17 @@ button:disabled{opacity:.5;cursor:default}
 <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div><div class="hud" id="skip" hidden>Tap to skip</div>
 <div id="black"></div>
 <div class="panel" id="menu" hidden><h1>Melon Range</h1>
- <p>Drag to aim, tap Scope to zoom in, hold Steady to calm your breathing, then Fire. The melons start at 90 metres and end up past 450.</p>
- <div id="levels"></div>
- <div class="row"><button class="go" id="start">Start shooting</button><div class="seg"><button id="easy" aria-pressed="true">Easy: straight shots</button><button id="real" aria-pressed="false">Real: wind and drop</button></div><button class="alt" id="rk1">Gun rack</button><button class="alt" id="snd" aria-pressed="true">Sound on</button></div></div>
-<div class="panel" id="end" hidden><h1 id="eh"></h1><div class="stats" id="es"></div><p id="got" hidden></p><div class="row"><button class="go" id="next"></button><button class="alt" id="rk2">Gun rack</button><button class="alt" id="home">Menu</button></div></div>
+ <p id="here"></p>
+ <p>Drag to aim, tap Scope to zoom in, hold Steady to calm your breathing, then Fire. 100 levels run the length of Kerala, from Bekal Fort down to Poovar.</p>
+ <div class="row"><button class="go" id="start">Start shooting</button><div class="seg"><button id="easy" aria-pressed="true">Easy: straight shots</button><button id="real" aria-pressed="false">Real: wind and drop</button></div><button class="alt" id="mapb">Map</button><button class="alt" id="rk1">Gun rack</button><button class="alt" id="snd" aria-pressed="true">Sound on</button></div></div>
+<div class="panel" id="end" hidden><p id="ep"></p><h1 id="eh"></h1><div class="stars" id="er"></div><div class="stats" id="es"></div><p id="got" hidden></p><div class="row"><button class="go" id="next"></button><button class="alt" id="rk2">Gun rack</button><button class="alt" id="mapc">Map</button><button class="alt" id="home">Menu</button></div></div>
 <div class="panel" id="rack" hidden><h1>Gun rack</h1>
  <section><h2>Rifle</h2><div class="pick" id="guns"></div><p id="gd"></p><div id="bars"></div></section>
  <section><h2>Scope</h2><div class="pick" id="scopes"></div><p id="sd"></p></section>
  <div class="row" style="margin:0"><button class="go" id="shut">Done</button><button class="alt" id="quit">Leave level</button></div></div>
+<div class="panel" id="map" hidden><svg id="ker" viewBox="-4 -4 270 466" role="img" aria-label="Map of Kerala with 100 levels"></svg>
+ <div id="minfo"><p id="md"></p><h1 id="mn"></h1><p id="mc"></p><svg id="zoomed" viewBox="0 0 56 26" aria-hidden="true"></svg><dl id="mi"></dl><div class="stars" id="ms"></div>
+ <div class="row"><button class="go" id="mgo"></button><button class="alt" id="mp">Previous</button><button class="alt" id="mx">Next</button><button class="alt" id="mb">Back</button></div></div></div>
 <div id="load"><span id="lt">Setting up the range</span><div><i id="lb"></i></div></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script>addEventListener('error',e=>{const t=document.getElementById('lt');if(t)t.textContent='The game could not load. Close it and open it again.';console.log('ERR',e.message)},true)</script>

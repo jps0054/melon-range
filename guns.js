@@ -3,12 +3,12 @@ import * as T from 'three';
 // at = levels cleared to unlock. v speed m/s, dr drag, wait seconds between shots, sway drift, kick recoil, extra rounds, pow burst strength
 export const GUNS=[
  {n:'Ranger',d:'Wooden bolt-action. A good all-rounder.',at:0,v:820,dr:.0006,wait:1.25,sway:1,kick:1,extra:0,pow:1,bars:[.5,.45,.55]},
- {n:'Quickfire',d:'Semi-automatic. Fast follow-up shots and three spare rounds, but it drifts more.',at:1,v:790,dr:.00068,wait:.38,sway:1.35,kick:.65,extra:3,pow:.9,bars:[.42,1,.32]},
- {n:'Longshot',d:'Heavy barrel and bipod. Very steady, with less drop and wind drift.',at:3,v:930,dr:.0004,wait:1.4,sway:.5,kick:.9,extra:0,pow:1.1,bars:[.75,.4,.95]},
- {n:'Thunder',d:'Big-bore giant. The flattest shot and the biggest burst, with a slow reload.',at:5,v:1020,dr:.00026,wait:2,sway:.75,kick:1.9,extra:0,pow:1.6,bars:[1,.2,.72]}];
+ {n:'Quickfire',d:'Semi-automatic. Fast follow-up shots and three spare rounds, but it drifts more.',at:3,v:790,dr:.00068,wait:.38,sway:1.35,kick:.65,extra:3,pow:.9,bars:[.42,1,.32]},
+ {n:'Longshot',d:'Heavy barrel and bipod. Very steady, with less drop and wind drift.',at:10,v:930,dr:.0004,wait:1.4,sway:.5,kick:.9,extra:0,pow:1.1,bars:[.75,.4,.95]},
+ {n:'Thunder',d:'Big-bore giant. The flattest shot and the biggest burst, with a slow reload.',at:22,v:1020,dr:.00026,wait:2,sway:.75,kick:1.9,extra:0,pow:1.6,bars:[1,.2,.72]}];
 export const SCOPES=[
- {n:'3–9×',d:'Clear, simple crosshair',at:0,lo:3,hi:9,to:'200 m'},{n:'4–16×',d:'Numbered hold marks',at:2,lo:4,hi:16,to:'300 m'},
- {n:'5–25×',d:'Hold marks plus wind dots',at:4,lo:5,hi:25,to:'400 m'},{n:'8–40×',d:'Lit red centre, finest detail',at:6,lo:8,hi:40,to:'500 m'}];
+ {n:'3–9×',d:'Clear, simple crosshair',at:0,lo:3,hi:9,to:'200 m'},{n:'4–16×',d:'Numbered hold marks',at:5,lo:4,hi:16,to:'300 m'},
+ {n:'5–25×',d:'Hold marks plus wind dots',at:14,lo:5,hi:25,to:'400 m'},{n:'8–40×',d:'Lit red centre, finest detail',at:28,lo:8,hi:40,to:'500 m'}];
 let M;const box=(w,h,d,x,y,z,m,G,rx=0)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.rotation.x=rx;G.add(o);return o};
 const cyl=(a,b,z0,z1,y,m,G,x=0)=>{const g=new T.CylinderGeometry(a,b,Math.abs(z1-z0),32);g.rotateX(-Math.PI/2);const o=new T.Mesh(g,m);o.position.set(x,y,(z0+z1)/2);G.add(o);return o}; // a = radius at front (z0)
 function side(pts,depth,m,G,holes=[],bev=.008){const s=new T.Shape();const go=(q,p)=>p.forEach((a,i)=>i?(a.length==4?q.quadraticCurveTo(-a[0],a[1],-a[2],a[3]):q.lineTo(-a[0],a[1])):q.moveTo(-a[0],a[1]));go(s,pts);s.closePath();for(const h of holes){const p=new T.Path();go(p,h);p.closePath();s.holes.push(p)}
@@ -18,7 +18,7 @@ export function buildGun(gi,si,tx,env){const first=!M;
  M??={st:new T.MeshStandardMaterial({color:'#4a4d52',metalness:.9,roughness:.34,envMapIntensity:1.7}),mt:new T.MeshStandardMaterial({color:'#2b2c2f',metalness:.6,roughness:.48,envMapIntensity:1.7}),po:new T.MeshStandardMaterial({color:'#232426',roughness:.7,envMapIntensity:1.6}),rb:new T.MeshStandardMaterial({color:'#141414',roughness:.95}),
   wd:new T.MeshPhysicalMaterial({map:tx.wood,color:'#c4783f',roughness:.45,clearcoat:.6,clearcoatRoughness:.25,envMapIntensity:1.4}),tan:new T.MeshStandardMaterial({color:'#8f7a57',roughness:.62,envMapIntensity:1.4}),gr:new T.MeshStandardMaterial({color:'#4b5540',roughness:.62,envMapIntensity:1.5}),
   gl:new T.MeshPhysicalMaterial({color:'#1a2440',metalness:1,roughness:.05,envMapIntensity:2.2}),red:new T.MeshStandardMaterial({color:'#c22a35',roughness:.4,metalness:.4})};
- if(first)for(const k in M){M[k].envMap=env;M[k].envMapIntensity*=2.6}
+ for(const k in M){M[k].envMap=env;if(first)M[k].envMapIntensity*=.62}
  const G=new T.Group(),{st,mt,po,rb,wd,tan,gr,gl,red}=M;
  const bolt=(z,k=1)=>{const b=new T.Mesh(new T.CapsuleGeometry(.0045*k,.05*k,4,10),st);b.rotation.z=-1.05;b.position.set(.042*k,-.006,z);const h=new T.Mesh(new T.SphereGeometry(.0105*k,20,14),st);h.position.set(.066*k,-.02,z);G.add(b,h)};
  const guard=(z,y,m)=>{const t=new T.Mesh(new T.TorusGeometry(.026,.003,8,24,Math.PI),m);t.rotation.set(Math.PI,Math.PI/2,0,'YXZ');t.position.set(0,y,z);G.add(t);box(.005,.022,.005,0,y-.008,z+.003,st,G,.25)};
