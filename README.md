@@ -11,6 +11,6 @@ A 3D long-range watermelon shooting game for iPad, phone and computer: 100 level
 
 ## Credits
 - [three.js](https://threejs.org) (MIT), trees from [EZ-Tree](https://github.com/dgreenheck/ez-tree) (MIT)
-- District outlines: [geohacker/kerala](https://github.com/geohacker/kerala), from [DataMeet](https://github.com/datameet/maps) Census 2011 maps
+- District outlines: [geohacker/kerala](https://github.com/geohacker/kerala), from [DataMeet](https://github.com/datameet/maps) Census 2011 maps ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), simplified
 - Elevation: NASA SRTM
 - Font: Saira Semi Condensed (SIL Open Font License)

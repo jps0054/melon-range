@@ -1,5 +1,5 @@
 // Keeps the whole game on the device so it plays without internet.
-const CACHE='melon-7923ebb1';
+const CACHE='melon-68f2a947';
 const FILES=["./", "assets/bark_n.jpg", "assets/bark_oak.jpg", "assets/bark_pine.jpg", "assets/frond.png", "assets/grass.jpg", "assets/hay.jpg", "assets/laterite.jpg", "assets/leaf_ash.png", "assets/leaf_oak.png", "assets/leaf_pine.png", "assets/rind.jpg", "assets/skyline.bin", "assets/trees.json", "assets/weave.jpg", "assets/wood.jpg", "game.js", "guns.js", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "levels.js", "lib/saira-semi-condensed-latin-400-normal.woff2", "lib/saira-semi-condensed-latin-600-normal.woff2", "lib/saira-semi-condensed-latin-800-normal.woff2", "lib/three.module.min.js", "manifest.webmanifest", "melon.js", "places.js", "scene.js", "stands.js", "world.js"];
 addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('melon-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>clients.claim())));

@@ -118,5 +118,5 @@ button:disabled{opacity:.5;cursor:default}
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script>addEventListener('error',e=>{const t=document.getElementById('lt');if(t)t.textContent='The game could not load. Close it and open it again.';console.log('ERR',e.message)},true)</script>
 <script type="module" src="game.js"></script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>{const had=navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&document.getElementById('play').hidden)location.reload()});navigator.serviceWorker.register('sw.js').catch(()=>{})})</script>
 </body></html>
